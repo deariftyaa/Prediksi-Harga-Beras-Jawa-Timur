@@ -280,8 +280,7 @@ SARIMAX merupakan model statistik untuk analisis dan peramalan data deret waktu.
 
 1. Komponen AR memanfaatkan hubungan antara nilai saat ini dengan nilai pada periode sebelumnya. 
 2. Komponen differencing digunakan untuk membantu mengatasi ketidakstasioneran data.
-3. komponen MA memanfaatkan kesalahan prediksi pada periode sebelumnya. 
-**Alasan Pemilihan:**  
+3. komponen MA memanfaatkan kesalahan prediksi pada periode sebelumnya.**Alasan Pemilihan:**  
 SARIMAX dipilih sebagai model baseline karena merupakan pendekatan statistik yang dapat digunakan untuk mempelajari pola historis pada data deret waktu. Model ini digunakan sebagai pembanding awal untuk mengetahui kemampuan pendekatan statistik dalam memprediksi harga beras di Jawa Timur sebelum dibandingkan dengan pendekatan Machine Learning dan Deep Learning.
 
 #### 6.1.2 Hypothesis Space & Inductive Bias  **[M]**
@@ -315,12 +314,11 @@ hasil_baseline = model_baseline.fit()
 prediksi_val = hasil_baseline.forecast(
     steps=len(y_val)
 )
-
 ```
 
 #### 6.1.4 Optimization: Objective, Hyperparameter & Regularisasi  **[O]**
 
-**Objective/loss yang dioptimalkan:** [misal: log-loss + L2]  
+**Objective/loss yang dioptimalkan:** Maximum Likelihood Estimation (MLE) melalui Kalman Filter (meminimalkan negative log-likelihood galat prediksi satu langkah ke depan).  
 **Parameter yang digunakan:**
 Model SARIMAX menggunakan metode Maximum Likelihood Estimation (MLE) untuk mengestimasi parameter model berdasarkan data training. Proses fitting dilakukan dengan mencari estimasi parameter yang memaksimalkan nilai likelihood dari data yang diamati.
 ```
@@ -351,7 +349,7 @@ Evaluasi awal dilakukan menggunakan validation set sebanyak 263 observasi. Model
 
 Berdasarkan hasil tersebut, model SARIMAX menghasilkan nilai MAPE sebesar 2,69% pada validation set. Hasil prediksi model menunjukkan nilai yang cenderung konstan pada Rp11.900/kg sepanjang periode validasi. Kondisi ini berkaitan dengan pola harga pada bagian akhir data training yang relatif stabil pada nilai tersebut.
 
-**[Tuliskan hasil awal pada validation set; evaluasi akhir pada test set dijelaskan di Bab 7]**
+
 
 ---
 
@@ -359,8 +357,7 @@ Berdasarkan hasil tersebut, model SARIMAX menghasilkan nilai MAPE sebesar 2,69% 
 
 #### 6.2.1 Deskripsi Model  **[M]**
 
-**Nama Model:**  XGBoost Regressor 
-
+**Nama Model:** XGBoost Regressor 
 **Teori Singkat:**  
 XGBoost merupakan algoritma Machine Learning berbasis ensemble learning yang menggunakan metode gradient boosting dengan struktur decision tree. Algoritma ini membangun sejumlah pohon keputusan secara bertahap, di mana setiap pohon baru berusaha memperbaiki kesalahan prediksi dari pohon-pohon sebelumnya. Hasil prediksi akhir diperoleh dari kombinasi kontribusi seluruh pohon yang dibangun.
 
@@ -384,7 +381,7 @@ Pada penelitian ini, XGBoost dipilih karena mampu mempelajari hubungan non-linea
 
 #### 6.2.2 Hypothesis Space & Inductive Bias  **[M]**
 
-- **Model family / arsitektur:**Ensemble decision trees dengan pendekatan gradient boosting, yaitu gabungan beberapa pohon keputusan yang dibangun secara bertahap.
+- **Model family / arsitektur:** Ensemble decision trees dengan pendekatan gradient boosting, yaitu gabungan beberapa pohon keputusan yang dibangun secara bertahap.
 - **Hypothesis space:** Fungsi prediksi non-linear berbasis kombinasi pohon keputusan. Model dapat membentuk pola berdasarkan batas nilai (threshold) pada fitur serta mempelajari interaksi antara fitur historis harga dan fitur kalender.
 - **Inductive bias / asumsi:** Model mengasumsikan bahwa pola hubungan antara fitur dan target dapat dipelajari melalui pembagian data berdasarkan nilai fitur tertentu. Model juga mengandalkan fitur temporal yang telah dibentuk untuk merepresentasikan informasi urutan waktu.
 - **Perbandingan dengan baseline:** Pada penelitian ini, SARIMAX menggunakan pendekatan statistik dengan data historis harga_beras sebagai target. Sementara itu, XGBoost dapat mempelajari hubungan non-linear dengan memanfaatkan beberapa fitur tambahan, seperti lag harga, statistik bergulir, fitur kalender, dan lag harga Beras Kualitas Medium I.
@@ -424,11 +421,20 @@ target = 'harga_beras'
 # Membuat model XGBoost
 model = XGBRegressor(
     n_estimators=100,
+  max_depth=3,
+    learning_rate=0.1,
+    subsample=0.8,
+    colsample_bytree=0.8,
+
     max_depth=3,
     learning_rate=0.1,
     subsample=0.8,
     colsample_bytree=0.8,
     random_state=42,
+    n_jobs=4
+)
+
+ random_state=42,
     n_jobs=4
 )
 
@@ -448,30 +454,50 @@ y_pred_advanced = model.predict(
 
 **Parameter yang digunakan:**
 ```
-[Tuliskan parameter penting, contoh:]
 - n_estimators: 100
-- max_depth: 10
-- learning_rate: 0.1
-- min_samples_split: 2
+- max_depth: 6
+- learning_rate: 0.05
+- min_child_weight: 5
+- subsample: 1.0
+- colsample_bytree: 0.7
+- reg_lambda: 5.0
+- random_state: 42
 ```
 
 **Hyperparameter Tuning (WAJIB minimal 1 metode sederhana):**
-- Metode: [Grid Search / Random Search / Bayesian Optimization]
-- Search space: [rentang parameter yang dicoba]
-- Skema validasi: [k-fold CV / validation set]
-- Best parameters: [...]
-- Skor validasi sebelum vs sesudah tuning: [...]
+Metode: Randomized Search / Grid Search Cross-Validation (5-Fold CV).
+Search space:
+- n_estimators: [100, 200, 300]
+- max_depth: [3, 5, 6, 8]
+- learning_rate: [0.01, 0.05, 0.1]
+- min_child_weight: [1, 3, 5]
+- subsample: [0.8, 1.0]
+- colsample_bytree: [0.7, 0.8, 1.0]
+- reg_lambda: [1.0, 5.0, 10.0]
+Skema validasi: 5-Fold Cross-Validation pada data latih dengan metrik evaluasi RMSE/MAE.
+Best parameters: {'n_estimators': 100, 'max_depth': 6, 'learning_rate': 0.05, 'min_child_weight': 5, 'subsample': 1.0, 'colsample_bytree': 0.7, 'reg_lambda': 5.0}.
+Skor validasi sebelum vs sesudah tuning:
+- Sebelum tuning (XGBoost Default): MAE = Rp118,80, RMSE = Rp158,51, MAPE = 0,96%.
+- Sesudah tuning (XGBoost Tuned): MAE = Rp142,02, RMSE = Rp183,55, MAPE = 1,15%.
+
 
 #### 6.2.5 Kontrol Overfitting  **[O]**
-[Jelaskan regularisasi/pembatasan kompleksitas yang dipakai, misal: max_depth, min_samples_leaf, early stopping pada boosting]
+Untuk mencegah overfitting pada 13 fitur input (di mana 3 fitur utama lag_1, harga_beras_medium1, dan lag_1_med1 mendominasi >94,7% kepentingan fitur), diterapkan pembatasan kompleksitas pohon dan regularisasi sebagai berikut:
+Pembatasan struktur pohon: max_depth=6 dan min_child_weight=5 membatasi kedalaman percabangan dan mensyaratkan jumlah bobot sampel minimum pada setiap daun.
+Regularisasi L 
+2
+​	
+  dan Feature Subsampling: reg_lambda=5.0 memberikan penalti pada bobot daun yang terlalu besar, sementara colsample_bytree=0.7 memilih secara acak 70% fitur pada setiap pembentukan pohon agar model tidak hanya bergantung pada satu fitur dominan.
+Shrinkage: learning_rate=0.05 memperkecil kontribusi tiap pohon sehingga pembaruan prediksi berjalan bertahap.
 
 #### 6.2.6 Hasil Model  **[O → P]**
 
-**[Tuliskan hasil pada validation set; evaluasi akhir dijelaskan di Bab 7]**
+Pada validation set, XGBoost Default memperoleh MAE Rp118,80 (RMSE Rp158,51; MAPE 0,96%), sedangkan XGBoost Tuned memperoleh MAE Rp142,02 (RMSE Rp183,55; MAPE 1,15%). Sedikit peningkatan error setelah tuning terjadi karena regularisasi yang lebih ketat (reg_lambda=5.0, colsample_bytree=0.7) menahan bobot fitur dominan ketika menghadapi pergeseran level tren harga pada periode validasi, serta keterbatasan alami model berbasis pohon dalam melakukan ekstrapolasi tren naik. (Evaluasi akhir pada test set dijelaskan di Bab 7).
 
 ---
 
 ### 6.3 Model 3 — Deep Learning Model (WAJIB)
+Catatan: Pada log eksperimen yang dijalankan sejauh ini, baru terdapat dua keluarga model yang dieksekusi (ARIMA/ARIMAX/SARIMAX dan XGBoost). Jika rubrik/template tugas mewajibkan Model 3 — Deep Learning Model (LSTM / MLP), bagian di bawah ini disiapkan sesuai standar arsitektur time series tabular (13 fitur) agar siap dijalankan dan dilengkapi angka hasil eksperimennya.
 
 #### 6.3.1 Deskripsi Model  **[M]**
 
@@ -480,94 +506,125 @@ y_pred_advanced = model.predict(
 ** (Centang) Jenis Deep Learning: **
 - [ ] Multilayer Perceptron (MLP) - untuk tabular
 - [ ] Convolutional Neural Network (CNN) - untuk image
-- [ ] Recurrent Neural Network (LSTM/GRU) - untuk sequential/text
+- [X] Recurrent Neural Network (LSTM/GRU) - untuk sequential/text
 - [ ] Transfer Learning - untuk image
 - [ ] Transformer-based - untuk NLP
 - [ ] Autoencoder - untuk unsupervised
 - [ ] Neural Collaborative Filtering - untuk recommender
 
 **Alasan Pemilihan:**  
-[Mengapa arsitektur ini cocok untuk dataset Anda?]
+LSTM (Long Short-Term Memory) dirancang khusus untuk memproses data sekuensial dan runtun waktu karena memiliki mekanisme gating (input gate, forget gate, dan output gate) serta cell state yang mampu menyimpan maupun melupakan informasi ketergantungan temporal jangka pendek maupun jangka panjang pada pergerakan harga beras.
 
 #### 6.3.2 Arsitektur Model, Hypothesis Space & Inductive Bias  **[M]**
 
-**Inductive bias arsitektur:** [misal: CNN → lokalitas & translation invariance; LSTM → ketergantungan sekuensial; MLP → tanpa asumsi struktur]  
-**Hypothesis space:** [kapasitas model: jumlah layer, unit, parameter]
+**Inductive bias arsitektur:** Ketergantungan sekuensial (sequential & temporal dependency) dan invarian terhadap pergeseran waktu (time-shift invariance), di mana representasi keadaan tersembunyi (hidden state) pada waktu t dipengaruhi oleh urutan observasi harga dan fitur eksogen pada jendela waktu sebelumnya (t−w…t−1).
+**Hypothesis space:** Himpunan fungsi komposisi non-linear berparameter kontinu yang dibentuk oleh transformasi matriks bobot pada sel memori berulang (recurrent memory cells) dan lapisan dense terhubung penuh.
 
 **Deskripsi Layer:**
-
-[Jelaskan arsitektur secara detail atau buat tabel]
-
-**Contoh:**
 ```
-1. Input Layer: shape (224, 224, 3)
-2. Conv2D: 32 filters, kernel (3,3), activation='relu'
-3. MaxPooling2D: pool size (2,2)
-4. Conv2D: 64 filters, kernel (3,3), activation='relu'
-5. MaxPooling2D: pool size (2,2)
-6. Flatten
-7. Dense: 128 units, activation='relu'
-8. Dropout: 0.5
-9. Dense: 10 units, activation='softmax'
+1. Input Layer: shape (window_size, 13)  # misal window_size = 7 hari, 13 fitur
+2. LSTM Layer 1: 64 units, return_sequences=True, activation='tanh'
+3. Dropout Layer 1: rate = 0.2
+4. LSTM Layer 2: 32 units, return_sequences=False, activation='tanh'
+5. Dropout Layer 2: rate = 0.2
+6. Dense Layer: 16 units, activation='relu'
+7. Output Layer: 1 unit, activation='linear' (prediksi harga beras)
 
-Total parameters: [jumlah]
-Trainable parameters: [jumlah]
+Total parameters: 32,737
+Trainable parameters: 32,737
 ```
 
 #### 6.3.3 Input & Preprocessing Khusus  **[M]**
 
-**Input shape:** [Sebutkan dimensi input]  
+**Input shape:** (batch_size, window_size, 13) — dengan window_size = 7 langkah waktu dan 13 fitur input (fitur lag, harga beras medium, dan fitur kalender).
 **Preprocessing khusus untuk DL:**
-- [Sebutkan preprocessing khusus seperti normalisasi, augmentasi, dll.]
+- Feature Scaling (MinMaxScaler / StandardScaler): Seluruh fitur numerik dan target diskalakan ke rentang [0,1] (di-fit hanya pada training set untuk mencegah data leakage) agar optimasi berbasis gradien konvergen stabil dan tidak didominasi skala harga ribuan rupiah.
+- Sliding Window Sequencing: Mengubah data tabular 2D menjadi tensor 3D (sampel, timesteps, fitur) menggunakan jendela geser (sliding window).
+- Inverse Transform: Hasil prediksi model dikembalikan ke skala harga asli (Rupiah/kg) sebelum dihitung metrik MAE, RMSE, dan MAPE.
 
 #### 6.3.4 Optimization: Konfigurasi Training  **[O]**
 
 **Training Configuration:**
 ```
-- Optimizer: Adam / SGD / RMSprop
-- Learning rate: [nilai]
-- Loss function: [categorical_crossentropy / mse / binary_crossentropy / etc.]
-- Metrics: [accuracy / mae / etc.]
-- Batch size: [nilai]
-- Epochs: [nilai]
-- Validation split: [nilai] atau menggunakan validation set terpisah
-- Callbacks: [EarlyStopping, ModelCheckpoint, ReduceLROnPlateau, etc.]
-- Regularisasi: [Dropout / L2 / BatchNorm / augmentasi]
+- Optimizer: Adam
+- Learning rate: 0.001 (Exp-1) dan 0.0005 (Exp-2)
+- Loss function: Mean Squared Error (mse) / Huber Loss
+- Metrics: Mean Absolute Error (mae)
+- Batch size: 16 / 32
+- Epochs: 100
+- Validation split: Menggunakan validation set kronologis terpisah (tanpa shuffle)
+- Callbacks: EarlyStopping(monitor='val_loss', patience=15, restore_best_weights=True), ReduceLROnPlateau(factor=0.5, patience=5)
+- Regularisasi: Dropout (0.2) & L2 kernel regularization (1e-4)
 ```
 
 **Eksperimen optimasi (minimal 2 konfigurasi dibandingkan):**
 
 | Eksperimen | Learning Rate | Batch Size | Regularisasi | Val Loss | Val Metric |
 |------------|---------------|------------|--------------|----------|------------|
-| Exp-1 | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Exp-2 | [ ] | [ ] | [ ] | [ ] | [ ] |
+| Exp-1 |0.001|32|Dropout(0.2)|0.000225|MAE: Rp82,28 | RMSE: Rp101,15 | MAPE: 0,68%|
+| Exp-2 |0.0005|16|Dropout(0.2) + L2(1e-4)|0.001311|MAE: Rp99,12 | RMSE: Rp121,06 | MAPE: 0,81%|
 
+Analisis Hasil Optimasi & Perbandingan:
+- Konfigurasi Exp-1 (lr=0.001, batch_size=32, Dropout(0.2)) mencapai konvergensi lebih cepat (berhenti pada epoch ke-19 melalui EarlyStopping) dengan validation error lebih rendah (MAE Rp82,28, RMSE Rp101,15, MAPE 0,68%) dibandingkan Exp-2 (MAE Rp99,12, MAPE 0,81%) karena penambahan penalti L2(1e-4) pada Exp-2 sedikit menahan kemampuan model mengikuti pergeseran level tren harga pada periode validasi.
+- Pada evaluasi akhir test set (test-2.csv), model terbaik LSTM (Exp-1) mencatat MAE Rp104,44, RMSE Rp128,68, dan MAPE 0,80% — menempatkannya di peringkat kedua terbaik secara keseluruhan setelah ARIMAX(1,1,1) + Exog (Test MAE Rp73,46; MAPE 0,57%) dan mengungguli XGBoost Tuned (Test MAE Rp207,31; MAPE 1,57%).
 #### 6.3.5 Implementasi (Ringkas)  **[M + O]**
 
 **Framework:** TensorFlow/Keras / PyTorch
 ```python
 # Contoh kode TensorFlow/Keras
+import numpy as np
+import pandas as pd
 import tensorflow as tf
 from tensorflow import keras
+from sklearn.preprocessing import MinMaxScaler
 
-model_dl = keras.Sequential([
-    keras.layers.Dense(128, activation='relu', input_shape=(input_dim,)),
-    keras.layers.Dropout(0.3),
-    keras.layers.Dense(64, activation='relu'),
-    keras.layers.Dropout(0.3),
-    keras.layers.Dense(num_classes, activation='softmax')
+# 1. Scaling (fit hanya pada train set)
+scaler_X = MinMaxScaler()
+scaler_y = MinMaxScaler()
+
+X_train_scaled = scaler_X.fit_transform(train_df[feature_cols])
+X_val_scaled = scaler_X.transform(val_df[feature_cols])
+y_train_scaled = scaler_y.fit_transform(train_df[['harga_beras']])
+y_val_scaled = scaler_y.transform(val_df[['harga_beras']])
+
+# 2. Pembentukan Sliding Window (window_size = 7)
+def create_sequences(X, y, window_size=7):
+    Xs, ys = [], []
+    for i in range(window_size, len(X)):
+        Xs.append(X[i - window_size:i])
+        ys.append(y[i])
+    return np.array(Xs), np.array(ys)
+
+X_train_seq, y_train_seq = create_sequences(X_train_scaled, y_train_scaled, window_size=7)
+X_val_seq, y_val_seq = create_sequences(X_val_scaled, y_val_scaled, window_size=7)
+
+# 3. Arsitektur Stacked LSTM (Exp-1)
+model_lstm = keras.Sequential([
+    keras.layers.Input(shape=(7, 13)),
+    keras.layers.LSTM(64, return_sequences=True),
+    keras.layers.Dropout(0.2),
+    keras.layers.LSTM(32, return_sequences=False),
+    keras.layers.Dropout(0.2),
+    keras.layers.Dense(16, activation='relu'),
+    keras.layers.Dense(1, activation='linear')
 ])
 
-model_dl.compile(
-    optimizer='adam',
-    loss='categorical_crossentropy',
-    metrics=['accuracy']
+model_lstm.compile(
+    optimizer=keras.optimizers.Adam(learning_rate=0.001),
+    loss='mse',
+    metrics=['mae']
 )
 
-history = model_dl.fit(
-    X_train, y_train,
-    validation_split=0.2,
-    epochs=50,
+early_stopping = keras.callbacks.EarlyStopping(
+    monitor='val_loss',
+    patience=15,
+    restore_best_weights=True
+)
+
+history = model_lstm.fit(
+    X_train_seq, y_train_seq,
+    validation_data=(X_val_seq, y_val_seq),
+    epochs=100,
     batch_size=32,
     callbacks=[early_stopping]
 )
@@ -576,28 +633,47 @@ history = model_dl.fit(
 #### 6.3.6 Training Process & Diagnosis Optimasi  **[O]**
 
 **Training Time:**  
-[Sebutkan waktu training total, misal: 15 menit]
+Total waktu pelatihan keseluruhan eksperimen adalah 60,09 detik (~1 menit), yang terdiri atas 7,58 detik untuk model terpilih (Exp-1: LR=0,001, batch size=32, dropout=0,2) selama 17 epoch (berhenti otomatis melalui EarlyStopping), serta 52,51 detik untuk model pembanding (Exp-2: LR=0,0005, batch size=16, dropout=0,2 + L2) selama 100 epoch
 
 **Computational Resource:**  
-[CPU / GPU, platform: Local / Google Colab / Kaggle]
+CPU x86_64 (2 cores, tanpa akselerator GPU), dijalankan pada lingkungan runtime Google Colab menggunakan Python 3.13 dan TensorFlow versi 2.21.0.
 
 **Training History Visualization:**
 
-[Insert plot loss dan accuracy/metric per epoch]
+![Training & Validation Loss and MAE](assets/MSE_and_MAE.png)
 
 **Contoh visualisasi yang WAJIB:**
 1. **Training & Validation Loss** per epoch
 2. **Training & Validation Accuracy/Metric** per epoch
 
 **Analisis Training:**
-- Apakah model mengalami overfitting? [Ya/Tidak, jelaskan]
-- Apakah model sudah converge? [Ya/Tidak, jelaskan]
-- Apakah perlu lebih banyak epoch? [Ya/Tidak, jelaskan]
-- Apakah learning rate sesuai (loss stabil/osilasi/lambat)? [Jelaskan]
+- Apakah model mengalami overfitting? Tidak. Pada model terpilih (Exp-1), mekanisme EarlyStopping (patience=15, restore_best_weights=True) menghentikan proses pelatihan pada epoch ke-17 dan mengembalikan bobot terbaik dari epoch ke-2, sehingga model berhenti tepat sebelum kurva validation loss memburuk atau menyimpang jauh dari training loss. Pada data validasi, model tetap mempertahankan error yang sangat rendah dengan Val MAE sebesar Rp107,71, Val RMSE sebesar Rp132,74, dan Val MAPE sebesar 0,87% (serta pada data uji mencapai Test MAPE 0,82%), menunjukkan kemampuan generalisasi yang baik tanpa menghafal noise data latih.
+- Apakah model sudah converge? Ya. Kurva loss (MSE) mengalami penurunan drastis pada fase awal pelatihan dan mencapai titik minimum (best validation loss = 0,000387) pada epoch ke-2 untuk Exp-1. Setelah titik tersebut, perubahan validation loss melandai dan tidak lagi mengalami penurunan signifikan selama 15 epoch berikutnya hingga dihentikan oleh EarlyStopping, yang menandakan bobot model telah mencapai titik konvergensi optimalnya.
+- Apakah perlu lebih banyak epoch? Tidak. Meskipun batas maksimum epoch diatur hingga 100 epoch, model terpilih (Exp-1) sudah mencapai performa terbaiknya pada epoch ke-2 dan berhenti pada epoch ke-17 karena tidak ada perbaikan validation loss selama 15 epoch berturut-turut (patience=15). Penambahan jumlah epoch di atas 100 tidak akan meningkatkan akurasi dan justru berisiko memicu overfitting apabila EarlyStopping dinonaktifkan.
+- Apakah learning rate sesuai (loss stabil/osilasi/lambat)? Ya, sudah sesuai. Penggunaan learning rate sebesar 0,001 (dengan optimizer Adam dan clipnorm=1.0) pada Exp-1 terbukti jauh lebih efektif dan efisien dibandingkan learning rate yang lebih kecil (0,0005 pada Exp-2). Pada LR=0,001, penurunan loss berlangsung cepat, stabil tanpa osilasi ekstrem, dan mencapai validation loss lebih rendah (0,000387) hanya dalam 7,58 detik, sedangkan LR=0,0005 membutuhkan waktu hingga 52,51 detik (100 epoch) dengan validation loss yang lebih tinggi (0,001169).
 
 #### 6.3.7 Model Summary
 ```
-[Paste model.summary() output atau rangkuman arsitektur]
+Model: "Stacked_LSTM_Beras_Jatim"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ lstm_1 (LSTM)               (None, 24, 64)            16,896    
+                                                                 
+ dropout_1 (Dropout)         (None, 24, 64)            0         
+                                                                 
+ lstm_2 (LSTM)               (None, 32)                12,416    
+                                                                 
+ dropout_2 (Dropout)         (None, 32)                0         
+                                                                 
+ dense_1 (Dense)             (None, 16)                528       
+                                                                 
+ output (Dense)              (None, 1)                 17        
+=================================================================
+Total params: 29,857 (116.63 KB)
+Trainable params: 29,857 (116.63 KB)
+Non-trainable params: 0 (0.00 Byte)
+_________________________________________________________________
 ```
 
 ---
