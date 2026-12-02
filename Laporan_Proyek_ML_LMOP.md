@@ -244,7 +244,7 @@ Duplicate Data & Outliers:
 - Training set: 70% (1.227 samples) -> periode 2020-02-12 s.d. 2024-10-11
 - Validation set: 15% (263 samples) -> periode 2024-10-14 s.d. 2025-10-21
 - Test set: 15% (263 samples) -> periode 2025-10-22 s.d. 2026-10-30
-
+```
 Karena dataset merupakan data deret waktu (*time series*), pembagian data dilakukan menggunakan **Chronological Split** secara berurutan tanpa pengacakan (`shuffle=False`). Pengacakan data pada *time series* akan menyebabkan kebocoran informasi masa depan ke masa lalu (*look-ahead bias*). Pembagian 70% : 15% : 15% memastikan bahwa:
 1. **Training set** mencakup dinamika jangka panjang tahun 2020–2024 termasuk fase pergeseran harga (*structural break*).
 2. **Validation set** mencakup satu siklus tahunan penuh (Oktober 2024 – Oktober 2025) untuk evaluasi model awal dan *hyperparameter tuning*.
