@@ -275,18 +275,21 @@ Pada tahap Modeling, penelitian menggunakan tiga pendekatan untuk memprediksi ha
 #### 6.1.1 Deskripsi Model  **[M]**
 
 **Nama Model:** SARIMAX (Seasonal Autoregressive Integrated Moving Average with Exogenous Variables)
+
 **Teori Singkat:**  
 SARIMAX merupakan model statistik untuk analisis dan peramalan data deret waktu. Model ini menggabungkan komponen autoregressive (AR), differencing (I), dan moving average (MA). Selain itu, SARIMAX juga menyediakan komponen musiman (seasonal) dan variabel eksogen (exogenous variables) apabila dibutuhkan dalam pemodelan.
 
 1. Komponen AR memanfaatkan hubungan antara nilai saat ini dengan nilai pada periode sebelumnya. 
 2. Komponen differencing digunakan untuk membantu mengatasi ketidakstasioneran data.
-3. komponen MA memanfaatkan kesalahan prediksi pada periode sebelumnya.**Alasan Pemilihan:**  
+3. komponen MA memanfaatkan kesalahan prediksi pada periode sebelumnya.
+
+**Alasan Pemilihan:**  
 SARIMAX dipilih sebagai model baseline karena merupakan pendekatan statistik yang dapat digunakan untuk mempelajari pola historis pada data deret waktu. Model ini digunakan sebagai pembanding awal untuk mengetahui kemampuan pendekatan statistik dalam memprediksi harga beras di Jawa Timur sebelum dibandingkan dengan pendekatan Machine Learning dan Deep Learning.
 
 #### 6.1.2 Hypothesis Space & Inductive Bias  **[M]**
 
-- **Model family / arsitektur:** [misal: model linear]
-- **Hypothesis space:** Kumpulan fungsi prediksi yang dibentuk berdasarkan kombinasi komponen autoregressive, differencing, dan moving average sesuai parameter model yang ditentukan.
+- **Model family / arsitektur:** SARIMAX (Seasonal Autoregressive Integrated Moving Average with Exogenous Regressors), yang pada penelitian ini dikonfigurasi menggunakan ARIMA(1,1,1) tanpa komponen musiman dan tanpa variabel eksogen. Struktur model terdiri dari satu komponen autoregressive (AR), satu kali differencing (I), dan satu komponen moving average (MA).
+- **Hypothesis space:** Kumpulan fungsi prediksi yang dibentuk berdasarkan kombinasi komponen autoregressive, differencing, dan moving average sesuai parameter model yang ditentukan. Pada penelitian ini, parameter yang digunakan adalah order (1,1,1), sehingga model mempelajari pola pada data harga yang telah melalui differencing satu kali dengan memanfaatkan komponen AR dan MA untuk menghasilkan prediksi.
 - **Inductive bias / asumsi:** Model mengasumsikan bahwa pola hubungan temporal dalam data historis dapat direpresentasikan melalui struktur statistik AR, I, dan MA. Model juga memerlukan penanganan karakteristik stasioneritas sesuai konfigurasi yang digunakan.
 - **Implikasi terhadap dataset Anda:** SARIMAX digunakan untuk mempelajari hubungan harga beras berdasarkan urutan observasi historis. Pendekatan ini sesuai sebagai baseline untuk data harga beras yang memiliki keterkaitan antar waktu. Namun, kemampuannya dalam menangkap pola non-linear yang kompleks akan dibandingkan dengan XGBoost dan LSTM.
 
@@ -328,13 +331,9 @@ Model SARIMAX menggunakan metode Maximum Likelihood Estimation (MLE) untuk menge
 
 Keterangan parameter:
 - AR (p) = 1: Menggunakan satu komponen autoregresif untuk memodelkan hubungan dengan nilai historis.
-
 - Differencing (d) = 1: Melakukan satu kali differencing untuk membantu menangani perubahan tren pada data.
-
 - MA (q) = 1: Menggunakan satu komponen moving average untuk memodelkan pengaruh kesalahan prediksi sebelumnya.
-
 - Seasonal order = (0, 0, 0, 0): Komponen musiman tidak diterapkan pada konfigurasi model ini.
-
 - Variabel eksogen: Tidak digunakan dalam implementasi baseline ini.
 ```
 
@@ -349,15 +348,12 @@ Evaluasi awal dilakukan menggunakan validation set sebanyak 263 observasi. Model
 
 Berdasarkan hasil tersebut, model SARIMAX menghasilkan nilai MAPE sebesar 2,69% pada validation set. Hasil prediksi model menunjukkan nilai yang cenderung konstan pada Rp11.900/kg sepanjang periode validasi. Kondisi ini berkaitan dengan pola harga pada bagian akhir data training yang relatif stabil pada nilai tersebut.
 
-
-
 ---
 
 ### 6.2 Model 2 — ML / Advanced Model
-
 #### 6.2.1 Deskripsi Model  **[M]**
-
 **Nama Model:** XGBoost Regressor 
+
 **Teori Singkat:**  
 XGBoost merupakan algoritma Machine Learning berbasis ensemble learning yang menggunakan metode gradient boosting dengan struktur decision tree. Algoritma ini membangun sejumlah pohon keputusan secara bertahap, di mana setiap pohon baru berusaha memperbaiki kesalahan prediksi dari pohon-pohon sebelumnya. Hasil prediksi akhir diperoleh dari kombinasi kontribusi seluruh pohon yang dibangun.
 
