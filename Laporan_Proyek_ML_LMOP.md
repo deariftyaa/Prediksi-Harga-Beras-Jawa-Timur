@@ -475,7 +475,7 @@ Catatan: Pada log eksperimen yang dijalankan sejauh ini, baru terdapat dua kelua
 
 #### 6.3.1 Deskripsi Model  **[M]**
 
-**Nama Model:** [Nama arsitektur, misal: CNN / LSTM / MLP]
+**Nama Model:** LSTM
 
 ** (Centang) Jenis Deep Learning: **
 - [ ] Multilayer Perceptron (MLP) - untuk tabular
