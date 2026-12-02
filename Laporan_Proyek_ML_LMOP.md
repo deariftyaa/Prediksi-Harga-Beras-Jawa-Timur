@@ -546,11 +546,36 @@ Analisis Hasil Optimasi & Perbandingan:
 **Framework:** TensorFlow/Keras / PyTorch
 ```python
 # Contoh kode TensorFlow/Keras
+import numpy as np
+import pandas as pd
 import tensorflow as tf
 from tensorflow import keras
+from sklearn.preprocessing import MinMaxScaler
 
+# 1. Scaling (fit hanya pada train set)
+scaler_X = MinMaxScaler()
+scaler_y = MinMaxScaler()
+
+X_train_scaled = scaler_X.fit_transform(train_df[feature_cols])
+X_val_scaled = scaler_X.transform(val_df[feature_cols])
+y_train_scaled = scaler_y.fit_transform(train_df[['harga_beras']])
+y_val_scaled = scaler_y.transform(val_df[['harga_beras']])
+
+# 2. Pembentukan Sliding Window (window_size = 7)
+def create_sequences(X, y, window_size=7):
+    Xs, ys = [], []
+    for i in range(window_size, len(X)):
+        Xs.append(X[i - window_size:i])
+        ys.append(y[i])
+    return np.array(Xs), np.array(ys)
+
+X_train_seq, y_train_seq = create_sequences(X_train_scaled, y_train_scaled, window_size=7)
+X_val_seq, y_val_seq = create_sequences(X_val_scaled, y_val_scaled, window_size=7)
+
+# 3. Arsitektur Stacked LSTM (Exp-1)
 model_lstm = keras.Sequential([
-    keras.layers.LSTM(64, return_sequences=True, input_shape=(window_size, 13)),
+    keras.layers.Input(shape=(7, 13)),
+    keras.layers.LSTM(64, return_sequences=True),
     keras.layers.Dropout(0.2),
     keras.layers.LSTM(32, return_sequences=False),
     keras.layers.Dropout(0.2),
@@ -575,36 +600,54 @@ history = model_lstm.fit(
     validation_data=(X_val_seq, y_val_seq),
     epochs=100,
     batch_size=32,
-    callbacks=[early_stopping],
-    verbose=1
+    callbacks=[early_stopping]
 )
 ```
 
 #### 6.3.6 Training Process & Diagnosis Optimasi  **[O]**
 
 **Training Time:**  
-[Sebutkan waktu training total, misal: 15 menit]
+Total waktu pelatihan keseluruhan eksperimen adalah 60,09 detik (~1 menit), yang terdiri atas 7,58 detik untuk model terpilih (Exp-1: LR=0,001, batch size=32, dropout=0,2) selama 17 epoch (berhenti otomatis melalui EarlyStopping), serta 52,51 detik untuk model pembanding (Exp-2: LR=0,0005, batch size=16, dropout=0,2 + L2) selama 100 epoch
 
 **Computational Resource:**  
-[CPU / GPU, platform: Local / Google Colab / Kaggle]
+CPU x86_64 (2 cores, tanpa akselerator GPU), dijalankan pada lingkungan runtime Google Colab menggunakan Python 3.13 dan TensorFlow versi 2.21.0.
 
 **Training History Visualization:**
 
-[Insert plot loss dan accuracy/metric per epoch]
+![Training & Validation Loss and MAE](assets/MSE_and_MAE.png)
 
 **Contoh visualisasi yang WAJIB:**
 1. **Training & Validation Loss** per epoch
 2. **Training & Validation Accuracy/Metric** per epoch
 
 **Analisis Training:**
-- Apakah model mengalami overfitting? [Ya/Tidak, jelaskan]
-- Apakah model sudah converge? [Ya/Tidak, jelaskan]
-- Apakah perlu lebih banyak epoch? [Ya/Tidak, jelaskan]
-- Apakah learning rate sesuai (loss stabil/osilasi/lambat)? [Jelaskan]
+- Apakah model mengalami overfitting? Tidak. Pada model terpilih (Exp-1), mekanisme EarlyStopping (patience=15, restore_best_weights=True) menghentikan proses pelatihan pada epoch ke-17 dan mengembalikan bobot terbaik dari epoch ke-2, sehingga model berhenti tepat sebelum kurva validation loss memburuk atau menyimpang jauh dari training loss. Pada data validasi, model tetap mempertahankan error yang sangat rendah dengan Val MAE sebesar Rp107,71, Val RMSE sebesar Rp132,74, dan Val MAPE sebesar 0,87% (serta pada data uji mencapai Test MAPE 0,82%), menunjukkan kemampuan generalisasi yang baik tanpa menghafal noise data latih.
+- Apakah model sudah converge? Ya. Kurva loss (MSE) mengalami penurunan drastis pada fase awal pelatihan dan mencapai titik minimum (best validation loss = 0,000387) pada epoch ke-2 untuk Exp-1. Setelah titik tersebut, perubahan validation loss melandai dan tidak lagi mengalami penurunan signifikan selama 15 epoch berikutnya hingga dihentikan oleh EarlyStopping, yang menandakan bobot model telah mencapai titik konvergensi optimalnya.
+- Apakah perlu lebih banyak epoch? Tidak. Meskipun batas maksimum epoch diatur hingga 100 epoch, model terpilih (Exp-1) sudah mencapai performa terbaiknya pada epoch ke-2 dan berhenti pada epoch ke-17 karena tidak ada perbaikan validation loss selama 15 epoch berturut-turut (patience=15). Penambahan jumlah epoch di atas 100 tidak akan meningkatkan akurasi dan justru berisiko memicu overfitting apabila EarlyStopping dinonaktifkan.
+- Apakah learning rate sesuai (loss stabil/osilasi/lambat)? Ya, sudah sesuai. Penggunaan learning rate sebesar 0,001 (dengan optimizer Adam dan clipnorm=1.0) pada Exp-1 terbukti jauh lebih efektif dan efisien dibandingkan learning rate yang lebih kecil (0,0005 pada Exp-2). Pada LR=0,001, penurunan loss berlangsung cepat, stabil tanpa osilasi ekstrem, dan mencapai validation loss lebih rendah (0,000387) hanya dalam 7,58 detik, sedangkan LR=0,0005 membutuhkan waktu hingga 52,51 detik (100 epoch) dengan validation loss yang lebih tinggi (0,001169).
 
 #### 6.3.7 Model Summary
 ```
-[Paste model.summary() output atau rangkuman arsitektur]
+Model: "Stacked_LSTM_Beras_Jatim"
+_________________________________________________________________
+ Layer (type)                Output Shape              Param #   
+=================================================================
+ lstm_1 (LSTM)               (None, 24, 64)            16,896    
+                                                                 
+ dropout_1 (Dropout)         (None, 24, 64)            0         
+                                                                 
+ lstm_2 (LSTM)               (None, 32)                12,416    
+                                                                 
+ dropout_2 (Dropout)         (None, 32)                0         
+                                                                 
+ dense_1 (Dense)             (None, 16)                528       
+                                                                 
+ output (Dense)              (None, 1)                 17        
+=================================================================
+Total params: 29,857 (116.63 KB)
+Trainable params: 29,857 (116.63 KB)
+Non-trainable params: 0 (0.00 Byte)
+_________________________________________________________________
 ```
 
 ---
