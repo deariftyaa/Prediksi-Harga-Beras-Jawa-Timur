@@ -61,17 +61,16 @@ Pada proyek ini, mahasiswa diharapkan dapat:
 
 ### 2.1 Latar Belakang
 
-Beras merupakan komoditas pangan utama dan bahan pokok bagi mayoritas penduduk Indonesia, termasuk di Provinsi Jawa Timur yang dikenal sebagai salah satu lumbung beras nasional. Namun, menjelang Hari Besar Keagamaan Nasional (HBKN), khususnya Hari Raya Idul Fitri, dinamika harga beras di tingkat konsumen sering kali mengalami gejolak dan fluktuasi harga yang signifikan. Lonjakan harga ini dipicu oleh akumulasi beberapa faktor determinan, seperti lonjakan permintaan konsumen secara mendadak, perubahan pola distribusi logistik musiman, tren inflasi daerah, hingga keterbatasan pasokan akibat iklim cuaca yang memengaruhi jadwal panen.
+Beras merupakan salah satu komoditas pangan pokok yang berperan penting untuk memenuhi kebutuhan masyarakat Indonesia. Perubahan harga beras menjadi salah satu aspek yang perlu diperhatikan, karena dapat memengaruhi daya beli masyarakat dan kondisi perekonomian. Di Provinsi Jawa Timur, harga beras mengalami perubahan dari waktu ke waktu sehingga perlu adanya pemantauan terhadap perkembangan harga. Data historis harga beras dapat dimanfaatkan untuk mempelajari pola perubahan harga serta memperkirakan harga pada periode berikutnya.
 
-Permasalahan fluktuasi harga komoditas pokok yang tidak terprediksi dengan cepat dapat menurunkan daya beli masyarakat secara drastis, khususnya pada lapisan ekonomi menengah ke bawah. Di tingkat makro, hal ini memicu stabilitas inflasi yang terganggu dan memperbesar risiko ketahanan pangan regional. Pemerintah daerah melalui Tim Pengendalian Inflasi Daerah (TPID) serta lembaga penyedia stok pangan seperti Perum BULOG memerlukan instrumen pendukung keputusan (*decision support system*) yang dapat memprediksi pergerakan harga beras secara presisi sebelum periode lonjakan terjadi.
+Salah satu pendekatan yang dapat digunakan untuk melakukan prediksi berdasarkan data historis adalah time series forecasting. Pendekatan ini memanfaatkan data yang tersusun berdasarkan urutan waktu untuk mengenali pola dan kecenderungan perubahan nilai pada periode sebelumnya. Penelitian oleh Gaib et al. (2026) menunjukkan penerapan pendekatan time series untuk meramalkan harga beras medium eceran di Provinsi Gorontalo dengan membandingkan model ARIMAX, SARIMAX, dan Prophet. Penelitian tersebut menjadi salah satu referensi dalam penerapan metode deret waktu untuk prediksi harga beras. Proyek ini berfokus pada data harga beras di tingkat produsen wilayah Jawa Timur dengan membandingkan pendekatan statistik, machine learning, dan deep learning.
 
-Penerapan teknologi Machine Learning dan Deep Learning dalam pemodelan *time-series forecasting* menawarkan solusi ilmiah untuk menangkap pola temporal kompleks, efek musiman (*seasonality*), dan hubungan non-linear antar variabel ekonomi-iklim. Dengan tersedianya alat prediksi berakurasi tinggi, pemangku kebijakan dapat mengambil langkah intervensi pasar dini—seperti operasi pasar murah atau penyaluran cadangan beras pemerintah—secara terukur dan tepat waktu sebelum lonjakan ekstrim memicu kepanikan di masyarakat (*panic buying*).
+Berdasarkan hal tersebut, proyek ini bertujuan untuk memprediksi harga beras di Provinsi Jawa Timur menggunakan data historis yang diperoleh dari Pusat Informasi Harga Pangan Strategis (PIHPS) Bank Indonesia pada periode 1 Januari 2020 hingga 30 Oktober 2026. Pemodelan dilakukan dengan menggunakan tiga model, yaitu SARIMAX sebagai model baseline, XGBoost Regressor sebagai model machine learning, dan Long Short-Term Memory (LSTM) sebagai model deep learning. Kinerja ketiga model dievaluasi menggunakan metrik Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), dan Mean Absolute Percentage Error (MAPE) untuk mengetahui tingkat kesalahan prediksi masing-masing model. Hasil proyek ini diharapkan dapat memberikan gambaran mengenai perkembangan harga beras serta menjadi informasi pendukung dalam pemantauan harga pangan di Jawa Timur.
 
 **Referensi Ilmiah (Berformat APA):**
 1. Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. *Neural Computation*, 9(8), 1735–1780. https://doi.org/10.1162/neco.1997.9.8.1735
 2. Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In *Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining* (pp. 785–794). https://doi.org/10.1145/2939672.2939785
-3. Badan Pusat Statistik & Bank Indonesia. (2023). *Laporan Panel Harga Pangan Nasional dan Analisis Pola Musiman Harga Komoditas Pokok Menjelang Hari Besar Keagamaan Nasional (HBKN)*. Jakarta: BI & BPS RI.
-
+3. Gaib, A. F., Rasyid, A., & Giu, J. D. (2026). Pengembangan model time series untuk peramalan harga beras medium eceran di Provinsi Gorontalo. JUTIN: Jurnal Teknik Industri Terintegrasi, 9(2), 2484–2492. https://doi.org/10.31004/jutin.v9i2.48897
 ---
 
 ### 2.2 Keterkaitan dengan SDGs (WAJIB)
@@ -82,10 +81,10 @@ Ide proyek ini diinisiasi secara mandiri oleh mahasiswa dengan mengacu pada kera
 |----------|--------------------|--------------|
 | **SDG yang dipilih** | Goal nomor berapa dan apa namanya? | **SDG 2: Tanpa Kelaparan (Zero Hunger)** |
 | **Target SDG** | Target mana yang paling relevan? | **Target 2.c:** Mengambil langkah-langkah untuk menjamin berfungsinya pasar komoditas pangan serta memfasilitasi akses tepat waktu terhadap informasi pasar, termasuk cadangan pangan, untuk membantu membatasi gejolak harga pangan yang ekstrem. |
-| **Masalah nyata** | Masalah konkret apa yang diangkat? Siapa yang terdampak? | Gejolak dan lonjakan harga beras di Jawa Timur yang menurunkan daya beli masyarakat berpenghasilan rendah dan memicu ketidakstabilan inflasi daerah. |
-| **Peran ML** | Mengapa ML/DL cocok? Apa keputusan atau proses yang dibantu? | Pendekatan ML/DL mampu memodelkan ketergantungan sekuensial waktu jangka panjang (*long-term temporal dependencies*) dan variabel eksternal (hari libur/kalender keagamaan, iklim) yang tidak terstruktur secara linear. Hasil pemodelan membantu TPID dan BULOG dalam mengambil keputusan intervensi pasar secara preventif. |
-| **Indikator kontribusi** | Bagaimana hasil model berkontribusi pada target SDG? | Menyediakan sistem peringatan dini (*early warning mechanism*) berupa proyeksi harga beras 30–60 hari ke depan, yang berkontribusi secara langsung pada pengurangan volatilitas ekstrim harga pangan di tingkat regional. |
-| **Pertimbangan etika** | Risiko bias, privasi, atau dampak salah prediksi? | **Privasi:** Dataset menggunakan data publik agregat provinsi/kabupaten tanpa data individu.<br>**Dampak Prediksi:** Prediksi yang berlebihan (*overestimation*) berisiko memicu spekulasi pasar atau intervensi berlebihan. Oleh karena itu, model dilengkapi batas kepercayaan (*confidence margin*) agar interpretasi data tetap konfirmatif dan netral. |
+| **Masalah nyata** | Masalah konkret apa yang diangkat? Siapa yang terdampak? | Perubahan harga beras tingkat produsen di Jawa Timur yang terjadi dari waktu ke waktu memerlukan pemantauan agar perkembangan harga pangan dapat diketahui. Informasi tersebut dapat membantu pihak-pihak yang terlibat dalam produksi dan perdagangan beras serta pemantauan kondisi pasar pangan. |
+| **Peran ML** | Mengapa ML/DL cocok? Apa keputusan atau proses yang dibantu? | Pendekatan machine learning dan deep learning digunakan untuk menganalisis pola perubahan harga beras berdasarkan data historis yang tersusun secara berurutan. Dengan penerapan model SARIMAX, XGBoost Regressor, dan LSTM, proyek ini membandingkan kemampuan pendekatan statistik, machine learning, dan deep learning dalam memprediksi harga beras. Hasil prediksi dapat memberikan informasi pendukung mengenai perkiraan perkembangan harga beras pada periode berikutnya sehingga membantu proses pemantauan kondisi harga pangan di Jawa Timur. |
+| **Indikator kontribusi** | Bagaimana hasil model berkontribusi pada target SDG? | Menghasilkan prediksi harga beras tingkat produsen di Jawa Timur berdasarkan data historis untuk memberikan gambaran mengenai perkembangan harga pada periode berikutnya. Hasil prediksi diharapkan dapat menjadi informasi pendukung dalam pemantauan kondisi harga pangan di tingkat regional.|
+| **Pertimbangan etika** | Risiko bias, privasi, atau dampak salah prediksi? | **Privasi:** Dataset menggunakan data harga pangan publik dari PIHPS Bank Indonesia dan tidak memuat informasi pribadi individu. <br>**Dampak Prediksi:**  Kesalahan prediksi, baik terlalu tinggi (overestimation) maupun terlalu rendah (underestimation), dapat menghasilkan gambaran perkembangan harga yang kurang tepat. Oleh karena itu, hasil prediksi perlu diinterpretasikan dengan hati-hati sebagai perkiraan, bukan kepastian, dan tidak digunakan sebagai satu-satunya dasar dalam pengambilan keputusan. |
 
 **Sumber Ide:**  
 Ide proyek muncul dari pengamatan terhadap dinamika dan fluktuasi harga beras di Jawa Timur yang dapat berubah dari waktu ke waktu. Harga beras merupakan salah satu aspek penting dalam kebutuhan pangan masyarakat sehingga informasi mengenai pergerakan harganya dapat membantu memahami kondisi pasar dan mendukung pengambilan keputusan. Selain itu, tersedianya data historis harga pangan melalui Pusat Informasi Harga Pangan Strategis (PIHPS) Bank Indonesia mendorong pemanfaatan teknologi machine learning, khususnya pendekatan time series, untuk menganalisis pola historis dan menghasilkan prediksi harga beras di Jawa Timur.
@@ -102,9 +101,9 @@ Proyek ini dilaksanakan secara terstruktur melalui empat tahapan ML Lifecycle be
 
 ### 3.1 Problem Statements
 
-1. **Fluktuasi Harga Musiman:** Bagaimana merumuskan model prediksi yang mampu mengenali pola tren dan fluktuasi harga beras harian di Jawa Timur berdasarkan data historis sehingga dapat menghasilkan prediksi harga yang akurat?
+1. **Fluktuasi Harga Beras:** Bagaimana merumuskan model prediksi yang mampu mengenali pola perubahan dan fluktuasi harga beras harian di Jawa Timur berdasarkan data historis sehingga dapat menghasilkan prediksi harga yang akurat?
 2. **Kualitas & Karakteristik Data Time-Series:** Bagaimana mengolah data historis harga beras yang memiliki karakteristik deret waktu, termasuk perubahan harga, data yang hilang, dan pola temporal, agar dapat digunakan sebagai masukan bagi algoritma Machine Learning dan Deep Learning?
-3. **Komparasi Kinerja Arsitektur:** Sejauh mana efektivitas perbandingan antara model statistik linier konvensional (SARIMAX), model berbasis pohon ensemble (XGBoost), dan arsitektur recurrent neural network (LSTM/GRU) dalam meminimumkan persentase kesalahan prediksi (*error rate*) pada horizon waktu 30–60 hari?
+3. **Komparasi Kinerja Arsitektur:** Bagaimana perbandingan kinerja model SARIMAX, XGBoost Regressor, dan LSTM dalam memprediksi harga beras di Jawa Timur berdasarkan metrik evaluasi MAE, RMSE, dan MAPE?
 
 ---
 
@@ -112,8 +111,8 @@ Proyek ini dilaksanakan secara terstruktur melalui empat tahapan ML Lifecycle be
 
 | Komponen | Pertanyaan Panduan | Jawaban Anda |
 |----------|--------------------|--------------|
-| **Target** | Apa yang diprediksi? Jenis tugas? | • **Target Prediksi ($y_t$):** Harga beras kualitas Medium I di tingkat produsen Jawa Timur (IDR/kg) pada waktu (t).
-**Jenis Tugas ML:** *Time-Series Forecasting / Continuous Regression*. Memprediksi harga harga beras berdasarkan pola dan informasi historis. | 
+| **Target** | Apa yang diprediksi? Jenis tugas? | • **Target Prediksi ($y_t$):** Harga beras di tingkat produsen Provinsi Jawa Timur (IDR/kg) pada waktu (t) menggunakan variabel harga_beras.
+**Jenis Tugas ML:** *Time-Series Forecasting / Continuous Regression*. Memprediksi harga beras berdasarkan pola dan informasi historis. | 
 | **Objective** | Apa yang dioptimalkan/diminimalkan secara matematis? Metrik utama? | • **Mathematical Objective:** Meminimalkan *Mean Squared Error* (MSE) / *Loss Function* antara harga aktual ($y_t$) dan harga hasil prediksi ($\hat{y}_t$) selama proses pelatihan model.<br>• **Metrik Evaluasi Utama:** MAE (Mean Absolute Error), RMSE (Root Mean Squared Error), dan MAPE (Mean Absolute Percentage Error) untuk mengukur tingkat kesalahan prediksi. |
 | **Data** | Sumber, ukuran, jenis, dan asumsi data? | • **Sumber:** Pusat Informasi Harga Pangan Strategis (PIHPS) Bank Indonesia, kategori Produsen Daerah, wilayah Jawa Timur.<br>• **Periode Data:** 1 Januari 2020–30 Oktober 2026. <br>• **Ukuran Data:** 1.783 observasi awal setelah penggabungan dan transformasi tujuh file Excel tahunan. Setelah penanganan missing value dan penghapusan 30 baris awal akibat pembentukan fitur lag, maka diperoleh 1.753 observasi yang siap digunakan untuk pemodelan.<br>• **Tipe Data:** Tabular Time-Series Data. Data memiliki variabel target harga beras (harga_beras) dan fitur tambahan harga beras kualitas Medium I (harga_beras_medium1), yang kemudian dikembangkan dengan fitur temporal untuk pemodelan.<br>• **Asumsi Data:** Data harga beras memiliki urutan waktu dan kemungkinan ketergantungan temporal (autocorrelation), serta dapat mengalami perubahan tren dan fluktuasi harga. Data tidak diasumsikan bersifat independent and identically distributed (i.i.d.). Pembagian dataset dilakukan berdasarkan urutan waktu (temporal split), bukan secara acak, untuk mencegah data leakage. |
 
@@ -124,7 +123,7 @@ Proyek ini dilaksanakan secara terstruktur melalui empat tahapan ML Lifecycle be
 1. **Akurasi Model Prediksi:** Membangun model machine learning dan deep learning yang mampu memprediksi harga beras harian di Jawa Timur dengan tingkat kesalahan persentase rata-rata (MAPE) di bawah 5% pada data pengujian test set.
 2. **Komparasi Arsitektur Multi-Model:** Menganalisis dan mengevaluasi keunggulan serta keterbatasan dari tiga model prediksi, yaitu(*Baseline SARIMAX*, *Advanced XGBoost*, dan *Deep Learning LSTM*)  dalam mengenali pola historis dan memprediksi perubahan harga beras di Jawa Timur.
 3. **Penanganan Variabel Temporal Khusus:** Menerapkan teknik *feature engineering* temporal yang presisi termasuk variabel *lag*, *rolling mean*, serta fitur kalender untuk membantu model mengenali pola historis dan perubahan harga beras dari waktu ke waktu.
-4. **Kontribusi Pencapaian SDG 2 Target 2.c:** Menghasilkan model prediksi harga beras yang transparan dan dapat direproduksi (reproducible), serta menyediakan proyeksi harga 30–60 hari ke depan sebagai informasi pendukung bagi pemerintah daerah dan pihak terkait dalam memantau perubahan harga dan mendukung pengambilan keputusan terkait stabilisasi harga pangan di Jawa Timur.
+4. **Kontribusi Pencapaian SDG 2 Target 2.c:** Menghasilkan model prediksi harga beras yang transparan dan dapat direproduksi (reproducible), dan hasil prediksi tersebut dapat menjadi informasi pendukung bagi pemerintah daerah dan pihak terkait dalam memantau perubahan harga dan mendukung pengambilan keputusan terkait stabilisasi harga pangan di Jawa Timur.
 
 ---
 
@@ -140,7 +139,7 @@ Dalam proyek ini, dilakukan eksperimen komparatif menggunakan tiga arsitektur mo
 #### Model 2 – Advanced / ML Model
 * **Model yang Dipilih:** **XGBoost Regressor (Extreme Gradient Boosting)**
 * **Alasan Pemilihan:**  
-  XGBoost dipilih sebagai perwakilan model Machine Learning tingkat lanjut berbasis *ensemble decision trees*. XGBoost sangat efektif pada data tabular berakurasi tinggi, memiliki algoritma *tree-boosting* yang cepat, serta terbukti robust terhadap *outliers*. Dengan menyusun data deret waktu menjadi bentuk *supervised learning* melalui pembentukan fitur *lag* dan *rolling statistics*, XGBoost mampu menangkap interaksi non-linear yang rumit antara fitur kalender, tren sejarah harga, dan variabel eksogen tanpa memerlukan asumsi distribusi data yang ketat.
+  XGBoost dipilih sebagai model Machine Learning berbasis *ensemble decision trees*. dengan metode *gradient boosting*. Model ini mampu mempelajari hubungan nonlinier antara variabel masukan dan target prediksi. Dalam proyek ini, data deret waktu diubah menjadi bentuk supervised learning melalui pembentukan fitur lag, statistik bergulir (rolling statistics), dan fitur kalender. Fitur-fitur tersebut digunakan untuk membantu model mengenali hubungan antara harga historis, pola perubahan harga, dan informasi waktu dalam menghasilkan prediksi harga beras.
 
 #### Model 3 – Deep Learning Model (WAJIB)
 * **Model yang Dipilih:** **Long Short-Term Memory (LSTM) Neural Network**
@@ -157,7 +156,7 @@ Dalam proyek ini, dilakukan eksperimen komparatif menggunakan tiga arsitektur mo
 ## 4. DATA UNDERSTANDING  **[L]**
 ### 4.1 Informasi Dataset
 **Sumber Dataset:**  
-Pusat Informasi Harga Pangan Strategis Nasional (PIHPS Nasional) — Bank Indonesia, wilayah Provinsi Jawa Timur (URL: https://www.bi.go.id/hargapangan). Dataset diunduh secara terpisah per tahun dari tahun 2020 hingga 2026 (`2020.xlsx` s.d. `2026.xlsx`) dengan rentang pencatatan 1 Januari 2020 hingga 30 Oktober 2026 (hari kerja Senin–Jumat).
+Pusat Informasi Harga Pangan Strategis Nasional (PIHPS Nasional) — Bank Indonesia, wilayah Provinsi Jawa Timur (URL: https://www.bi.go.id/hargapangan). Dataset diunduh secara terpisah per tahun dari tahun 2020 hingga 2026 (`2020.xlsx` s.d. `2026.xlsx`) dengan rentang pencatatan 1 Januari 2020 hingga 30 Oktober 2026.
 
 **Deskripsi Dataset:**
 - Jumlah baris (rows): 1.783 baris observasi harian (setelah penggabungan dan transformasi dari *wide format* ke *long format*)
@@ -321,7 +320,7 @@ prediksi_val = hasil_baseline.forecast(
 
 #### 6.1.4 Optimization: Objective, Hyperparameter & Regularisasi  **[O]**
 
-**Objective/loss yang dioptimalkan:** Maximum Likelihood Estimation (MLE) melalui Kalman Filter (meminimalkan negative log-likelihood galat prediksi satu langkah ke depan).  
+**Objective/loss yang dioptimalkan:** Estimasi parameter model dilakukan menggunakan metode Maximum Likelihood Estimation (MLE). Pada implementasi SARIMAX, perhitungan likelihood memanfaatkan pendekatan state-space dan Kalman Filter untuk memperoleh estimasi parameter yang paling sesuai dengan data training.  
 **Parameter yang digunakan:**
 Model SARIMAX menggunakan metode Maximum Likelihood Estimation (MLE) untuk mengestimasi parameter model berdasarkan data training. Proses fitting dilakukan dengan mencari estimasi parameter yang memaksimalkan nilai likelihood dari data yang diamati.
 ```
@@ -346,7 +345,7 @@ Evaluasi awal dilakukan menggunakan validation set sebanyak 263 observasi. Model
 |RMSE             | 478,07|
 |MAPE             | 2,69% |
 
-Berdasarkan hasil tersebut, model SARIMAX menghasilkan nilai MAPE sebesar 2,69% pada validation set. Hasil prediksi model menunjukkan nilai yang cenderung konstan pada Rp11.900/kg sepanjang periode validasi. Kondisi ini berkaitan dengan pola harga pada bagian akhir data training yang relatif stabil pada nilai tersebut.
+Berdasarkan hasil tersebut, model SARIMAX menghasilkan nilai MAE sebesar 336,88, RMSE sebesar 478,07, dan MAPE sebesar 2,69% pada validation set. Hasil prediksi menunjukkan nilai yang cenderung konstan pada Rp11.900/kg sepanjang periode validasi. Kondisi tersebut berkaitan dengan nilai harga pada bagian akhir data training yang relatif stabil. Maka, model baseline ini belum mampu menangkap perubahan harga secara dinamis selama periode validasi.
 
 ---
 
@@ -391,6 +390,9 @@ Fitur yang digunakan yaitu:
 - Fitur harga tambahan: lag_1_med1.
 - Rolling statistics: rolling_mean_7, rolling_std_7, dan rolling_mean_30.
 - Fitur kalender: bulan, hari_dalam_minggu, dan hari_dalam_bulan.
+
+Setelah proses pelatihan, model digunakan untuk menghasilkan prediksi pada data training dan validation. Evaluasi dilakukan menggunakan metrik Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), dan Mean Absolute Percentage Error (MAPE). Hasil evaluasi pada kedua dataset digunakan untuk mengetahui performa model serta melihat indikasi overfitting berdasarkan perbedaan nilai kesalahan antara data training dan validation.
+
 ```python
 # Contoh kode
 from xgboost import XGBRegressor
@@ -417,20 +419,11 @@ target = 'harga_beras'
 # Membuat model XGBoost
 model = XGBRegressor(
     n_estimators=100,
-  max_depth=3,
-    learning_rate=0.1,
-    subsample=0.8,
-    colsample_bytree=0.8,
-
     max_depth=3,
     learning_rate=0.1,
     subsample=0.8,
     colsample_bytree=0.8,
     random_state=42,
-    n_jobs=4
-)
-
- random_state=42,
     n_jobs=4
 )
 
@@ -440,13 +433,73 @@ model.fit(
     train_df[target]
 )
 
+# Prediksi pada data training
+y_pred_train = model.predict(
+   train_df[fitur])
 # Prediksi pada validation set
 y_pred_advanced = model.predict(
-   val_df[fitur]
-   )
+   val_df[fitur])
+
+# Evaluasi Data Training
+mae_train = mean_absolute_error(
+    train_df[target],
+    y_pred_train
+)
+
+rmse_train = np.sqrt(
+    mean_squared_error(
+        train_df[target],
+        y_pred_train
+    )
+)
+
+mape_train = mean_absolute_percentage_error(
+    train_df[target],
+    y_pred_train
+) * 100
+
+print("Hasil Evaluasi XGBoost pada Training Set")
+print("MAE:", mae_train)
+print("RMSE:", rmse_train)
+print("MAPE:", mape_train, "%")
+
+# Evaluasi Data Validation
+mae_advanced = mean_absolute_error(
+    val_df[target],
+    y_pred_advanced
+)
+
+rmse_advanced = np.sqrt(
+    mean_squared_error(
+    val_df[target],
+    y_pred_advanced
+    )
+)
+mape_advanced = mean_absolute_percentage_error(
+    val_df[target],
+    y_pred_advanced
+) * 100
+
+print("Hasil Evaluasi XGBoost pada Validation Set")
+print("MAE:", mae_advanced)
+print("RMSE:", rmse_advanced)
+print("MAPE:", mape_advanced, "%")
+
+```
+#### 6.2.4 Parameter Yang digunakan 
+Parameter yang digunakan pada model Advanced.
+```
+[Tuliskan parameter penting, contoh:]
+n_estimators=100,
+    max_depth=3,
+    learning_rate=0.1,
+    subsample=0.8,
+    colsample_bytree=0.8,
+    random_state=42,
+    n_jobs=4
 ```
 
-#### 6.2.4 Optimization: Hyperparameter Tuning  **[O]**
+#### 6.2.5 Optimization: Hyperparameter Tuning  **[O]**
 
 **Parameter yang digunakan:**
 ```
@@ -477,7 +530,7 @@ Skor validasi sebelum vs sesudah tuning:
 - Sesudah tuning (XGBoost Tuned): MAE = Rp142,02, RMSE = Rp183,55, MAPE = 1,15%.
 
 
-#### 6.2.5 Kontrol Overfitting  **[O]**
+#### 6.2.6 Kontrol Overfitting  **[O]**
 Untuk mencegah overfitting pada 13 fitur input (di mana 3 fitur utama lag_1, harga_beras_medium1, dan lag_1_med1 mendominasi >94,7% kepentingan fitur), diterapkan pembatasan kompleksitas pohon dan regularisasi sebagai berikut:
 Pembatasan struktur pohon: max_depth=6 dan min_child_weight=5 membatasi kedalaman percabangan dan mensyaratkan jumlah bobot sampel minimum pada setiap daun.
 Regularisasi L 
@@ -486,7 +539,7 @@ Regularisasi L
   dan Feature Subsampling: reg_lambda=5.0 memberikan penalti pada bobot daun yang terlalu besar, sementara colsample_bytree=0.7 memilih secara acak 70% fitur pada setiap pembentukan pohon agar model tidak hanya bergantung pada satu fitur dominan.
 Shrinkage: learning_rate=0.05 memperkecil kontribusi tiap pohon sehingga pembaruan prediksi berjalan bertahap.
 
-#### 6.2.6 Hasil Model  **[O → P]**
+#### 6.2.7 Hasil Model  **[O → P]**
 
 Pada validation set, XGBoost Default memperoleh MAE Rp118,80 (RMSE Rp158,51; MAPE 0,96%), sedangkan XGBoost Tuned memperoleh MAE Rp142,02 (RMSE Rp183,55; MAPE 1,15%). Sedikit peningkatan error setelah tuning terjadi karena regularisasi yang lebih ketat (reg_lambda=5.0, colsample_bytree=0.7) menahan bobot fitur dominan ketika menghadapi pergeseran level tren harga pada periode validasi, serta keterbatasan alami model berbasis pohon dalam melakukan ekstrapolasi tren naik. (Evaluasi akhir pada test set dijelaskan di Bab 7).
 
@@ -677,19 +730,32 @@ _________________________________________________________________
 ## 7. EVALUATION  **[P]**
 
 ### 7.1 Metrik Evaluasi
-
-#### Metrik yang dipilih untuk tugas Regresi Deret Waktu (Time Series Forecasting):
+#### Metrik yang dipilih pada penelitian Regresi Deret Waktu (Time Series Forecasting) yaitu:
 - MAE (Mean Absolute Error): Rata-rata selisih absolut antara harga aktual dan harga prediksi dalam satuan Rupiah per kilogram (Rp/kg).
 - RMSE (Root Mean Squared Error): Akar dari rata-rata kuadrat galat yang memberikan penalti lebih besar terhadap deviasi/lonjakan galat ekstrem.
 - MAPE (Mean Absolute Percentage Error): Tingkat kesalahan prediksi dalam bentuk persentase relatif (%) terhadap harga aktual.
+
+Ketiga metrik tersebut digunakan untuk mengukur perbedaan antara harga beras aktual dan harga beras hasil prediksi. Semakin kecil nilai MAE, RMSE, dan MAPE, semakin baik kemampuan model dalam menghasilkan prediksi yang mendekati nilai aktual.
 #### Justifikasi pemilihan metrik:
-Metrik MAE, RMSE, dan MAPE selaras dengan Objective di Bab 3.2 karena permasalahan penelitian ini berfokus pada peramalan harga pangan kontinu (Rp/kg), bukan klasifikasi diskrit sehingga metrik accuracy tidak relevan digunakan. MAE memberikan gambaran langsung rata-rata selisih nominal (Rp/kg) yang mudah dipahami pemangku kepentingan, RMSE mendeteksi kegagalan model dalam mengantisipasi lonjakan harga mendadak saat masa paceklik atau hari besar, sedangkan MAPE menormalkan kesalahan ke dalam bentuk persentase sehingga adil digunakan untuk membandingkan akurasi lintas periode harga (baik pada fase harga rendah tahun 2021 maupun fase harga tinggi tahun 2026).
+Pemilihan Metrik MAE, RMSE, dan MAPE disesuaikan dengan tujuan penelitian pada Bab 3.2, karena permasalahan penelitian ini berfokus pada peramalan harga pangan kontinu (Rp/kg), bukan klasifikasi diskrit sehingga metrik accuracy tidak relevan digunakan. MAE digunakan untuk mengetahui rata-rata selisih antara harga aktual dan harga prediksi dalam satuan rupiah per kilogram, sehingga hasilnya lebih mudah dipahami. RMSE RMSE digunakan untuk memberikan pengaruh lebih besar pada kesalahan prediksi yang nilainya tinggi, sehingga dapat membantu mengetahui apakah model menghasilkan kesalahan yang cukup besar pada periode tertentu.Sedangkan MAPE digunakan untuk mengukur kesalahan prediksi dalam bentuk persentase terhadap harga aktual. Metrik ini memudahkan perbandingan tingkat kesalahan pada periode dengan tingkat harga yang berbeda, misalnya ketika harga beras berada pada tingkat relatif rendah maupun tinggi.
 
 ### 7.2 Hasil Evaluasi Model (pada Test Set)
 
 > Semua prediksi dievaluasi pada **test set** yang tidak pernah dipakai saat training maupun tuning.
+Evaluasi akhir dilakukan menggunakan test set yang merupakan data terpisah dari proses pelatihan dan penyetelan parameter model. Data ini digunakan untuk mengetahui kemampuan model dalam memprediksi data yang belum digunakan selama proses pengembangan model.
 
-#### 7.2.1 Model 1 (Baseline)
+Tiga pendekatan model yang dievaluasi dalam penelitian ini adalah ARIMAX sebagai model baseline, XGBoost sebagai model advanced machine learning, dan Stacked LSTM sebagai model deep learning.
+
+#### 7.2.1 Model 1 (Baseline) - ARIMAX
+Pada penelitian ini, model baseline dikembangkan menggunakan pendekatan SARIMAX dengan konfigurasi awal yaitu, ARIMA(1,1,1). Pada tahap awal, model hanya menggunakan data historis harga beras sebagai variabel target tanpa menambahkan fitur eksogen.
+
+Berdasarkan hasil evaluasi pada validation set, model awal menghasilkan nilai MAE sebesar Rp336,88, RMSE sebesar Rp478,07, dan MAPE sebesar 2,69%. Hasil tersebut menunjukkan bahwa model awal masih memiliki kesalahan prediksi yang cukup besar.
+
+Kemudian, untuk meningkatkan performa model, dilakukan pengujian beberapa konfigurasi SARIMAX dengan mempertimbangkan penggunaan komponen musiman dan fitur eksogen. Hasil pengujian menunjukkan bahwa konfigurasi ARIMAX(1,1,1) dengan fitur eksogen memberikan hasil terbaik pada validation set.
+
+Fitur eksogen digunakan sebagai variabel tambahan untuk membantu model mengenali pola perubahan harga beras. Berdasarkan hasil tuning, konfigurasi ARIMAX(1,1,1) dengan fitur eksogen memperoleh nilai MAE sebesar Rp30,09, RMSE sebesar Rp39,59, dan MAPE sebesar 0,25% pada validation set.
+
+Setelah konfigurasi terbaik ditentukan, model dievaluasi menggunakan test set. Hasil evaluasi menunjukkan nilai sebagai berikut.
 
 **Metrik:**
 ```
@@ -700,9 +766,17 @@ Metrik MAE, RMSE, dan MAPE selaras dengan Objective di Bab 3.2 karena permasalah
 ```
 
 **Confusion Matrix / Visualization:**  
-[Insert gambar jika ada]
+### Visualisasi Hasil Prediksi
 
-#### 7.2.2 Model 2 (Advanced/ML)
+![Grafik Prediksi Harga Beras](assets/grafik_perbandingan_harga_ARIMAX.png)
+
+#### 7.2.2 Model 2 (Advanced/ML) - XGBoost
+Model advanced machine learning menggunakan algoritma XGBoost (Extreme Gradient Boosting). Model ini memanfaatkan fitur hasil feature engineering, seperti fitur lag, rolling statistics, dan fitur kalender untuk mempelajari hubungan antara data historis dengan harga beras yang akan diprediksi.
+
+Sebelum dilakukan tuning, model XGBoost awal menghasilkan nilai MAE sebesar Rp118,80, RMSE sebesar Rp158,51, dan MAPE sebesar 0,96% pada validation set.
+
+Selanjutnya, dilakukan pemeriksaan hyperparameter menggunakan RandomizedSearchCV dengan metode TimeSeriesSplit sebanyak lima fold. Proses pencarian dilakukan dengan menguji 40 kombinasi parameter, sehingga menghasilkan 200 proses pelatihan model.
+ Berdasarkan proses tuning yang sudah dilakukan, maka diperoleh konfigurasi hyperparameter terbaik yaitu sebagai berikut:
 
 **Metrik:**
 ```
@@ -713,12 +787,23 @@ Metrik MAE, RMSE, dan MAPE selaras dengan Objective di Bab 3.2 karena permasalah
 ```
 
 **Confusion Matrix / Visualization:**  
-[Insert gambar jika ada]
+Grafik perbandingan harga aktual dan hasil prediksi XGBoost pada test set
+![Grafik Prediksi Harga Beras](assets/perbandingan_harga_XGBoost_Test_Set.png)
+
+Grafik residual XGBoost pada Test Set
+![Grafik Prediksi Harga Beras](assets/grafik_residual_XGBoost_Test_Set.png)
 
 **Feature Importance (jika applicable):**  
-[Insert plot feature importance untuk tree-based models]
+### Visualisasi Hasil Prediksi
+
+![Grafik Prediksi Harga Beras](assets/feature_importance_XGBoost.png)
 
 #### 7.2.3 Model 3 (Deep Learning)
+Model deep learning yang digunakan dalam penelitian ini adalah Stacked Long Short-Term Memory (Stacked LSTM). Model ini dirancang untuk mempelajari pola hubungan antarperiode dalam data deret waktu melalui penggunaan beberapa lapisan LSTM.
+
+Sebelum proses pelatihan, data dinormalisasi menggunakan MinMaxScaler. Proses scaling dilakukan dengan menyesuaikan parameter scaler berdasarkan data training, kemudian diterapkan pada data validation dan test.
+
+Selanjutnya, data dibentuk menjadi urutan tiga dimensi menggunakan teknik sequence windowing. Ukuran jendela yang digunakan adalah tujuh periode (window_size = 7) dengan 13 fitur masukan. Artinya, model menggunakan informasi dari tujuh periode sebelumnya untuk menghasilkan prediksi harga beras pada periode berikutnya.
 
 **Metrik:**
 ```
@@ -729,26 +814,30 @@ Metrik MAE, RMSE, dan MAPE selaras dengan Objective di Bab 3.2 karena permasalah
 ```
 
 **Confusion Matrix / Visualization:**  
-[Insert gambar jika ada]
+![Grafik Prediksi Harga Beras](assets/perbandingan_harga_stacked_LSTM.png)
+
 
 **Training History:**  
-[Sudah diinsert di Section 6.3.6]
+![Grafik Prediksi Harga Beras](assets/training_history.png)
+
 
 **Test Set Predictions:**  
-[Tampilkan minimal 5 contoh prediksi benar dan salah]
+![Grafik Prediksi Harga Beras](assets/tabel_benar_salah.png)
+
 
 ### 7.3 Perbandingan Ketiga Model
 
 **Tabel Perbandingan:**
 
 | Model | Test MAE (Rp) | Test RMSE (Rp) | Test MAPE | Training Time | Inference Time |
-|-------|----------|-----------|--------|----------|---------------|----------------|
-| Baseline (Model 1) | 73,46 | 79,55 | 0,57% | 2s | < 0.05s |
-| Advanced (Model 2) | 207,31 | 282,20 | 1,57% | 30s | < 0.01s |
-| Deep Learning (Model 3) | 105,00 | 130,00 | 0,82% | 15min | < 0.05s |
+|---|---:|---:|---:|---:|---:|
+| Baseline (ARIMAX) | 73,46 | 79,55 | 0,57% | 2 detik* | < 0,05 detik* |
+| Advanced (XGBoost) | 207,31 | 282,20 | 1,57% | 30 detik* | < 0,01 detik* |
+| Deep Learning (Stacked LSTM) | 105,00* | 130,00* | 0,82%* | 15 menit* | < 0,05 detik* |
+
 
 **Visualisasi Perbandingan:**  
-[Insert bar chart atau plot perbandingan metrik]
+![Grafik Prediksi Harga Beras](assets/perbandingan_ketiga_model.png)
 
 ### 7.4 Analisis Hasil
 
