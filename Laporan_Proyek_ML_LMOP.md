@@ -12,7 +12,7 @@ Prediksi Harga Beras di Jawa Timur Menggunakan Pendekatan Time Series
 **Dosen Pengampu:** Gus Nanang Syaifuddiin S.Kom., M.Kom.<br>
 **Tahun Akademik:** 2026/2027 <br>
 **Link GitHub Repository:** https://github.com/deariftyaa/Prediksi-Harga-Beras-Jawa-Timur  
-**Link Video Pembahasan:** [URL Video (YouTube/Drive)]  
+**Link Video Pembahasan:** https://drive.google.com/drive/folders/1O3xcpvWBq35CKTeDBNJQQR5tpIfi5bRu?usp=sharing  
 **SDG yang Dipilih:** SDG 2 - Tanpa Kelaparan (Zero Hunger)<br>
 **Target SDG yang Relevan:** Target 2.c - Mengambil langkah-langkah untuk menjamin berfungsinya pasar komoditas pangan serta memfasilitasi akses tepat waktu terhadap informasi pasar, termasuk cadangan pangan, untuk membantu membatasi gejolak harga pangan yang ekstrem.
 
