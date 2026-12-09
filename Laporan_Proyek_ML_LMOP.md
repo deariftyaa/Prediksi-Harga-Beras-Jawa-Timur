@@ -759,7 +759,7 @@ Setelah konfigurasi terbaik ditentukan, model dievaluasi menggunakan test set. H
 
 **Metrik:**
 ```
-- Model Configuration : ARIMAX(1, 1, 1) + 12 Fitur Eksogen
+- Model Configuration : ARIMAX(1, 1, 1) + Fitur Eksogen
 - MAE                 : Rp 73,46
 - RMSE                : Rp 79,55
 - MAPE                : 0,57%
@@ -956,7 +956,7 @@ Saran pengembangan untuk proyek selanjutnya:
 
 ### 10.1 GitHub Repository
 
-**Link Repository:** [URL GitHub Anda]
+**Link Repository:** [https://github.com/deariftyaa/Prediksi-Harga-Beras-Jawa-Timur.git]
 
 **Repository harus berisi:**
 - ✅ Notebook Jupyter/Colab dengan hasil running
@@ -970,16 +970,53 @@ Saran pengembangan untuk proyek selanjutnya:
 ```
 project/
 ├── data/                 # [L] dataset (jangan upload jika besar)
+│   ├── processed      
+│           ├── scalers-2.pkl    
+│           ├── test-2.csv    
+│           ├── train-2.csv    
+│           ├── val-2.csv 
+│   ├── raw   
+│        ├── 2020.xlsx
+│        ├── 2021.xlsx
+│        ├── 2022.xlsx
+│        ├── 2023.xlsx
+│        ├── 2024.xlsx
+│        ├── 2025.xlsx
+│        ├── 2026.xlsx
 ├── notebooks/
 │   ├── 01_learning_problem_eda.ipynb      # [L]
 │   ├── 02_data_preparation.ipynb          # [L]
 │   ├── 03_model_design_baseline_ml.ipynb  # [M]
-│   ├── 04_deep_learning_optimization.ipynb# [M+O]
+│   ├── 03_model_design_advanced_ml.ipynb  # [M]
+│   ├── 04_tuning_advanced_ml.ipynb        # [M]
+│   ├── 04_tuning_baseline_ml.ipynb        # [M]
+│   ├── 05_deep_learning_optimization.ipynb# [M+O]
 │   └── 05_evaluation_comparison.ipynb     # [P]
-├── src/                  # script modular
+├── assets/                  
+│   └── MSE_and_MAE.png
+│   └── eda_1_tren_harian.png
+│   └── eda_2_boxplot_tahunan.png
+│   └── eda_3_pola_musiman_bulanan.png
+│   └── feature_important_XGBoost.png
+│   └── grafik_perbandingan_harga_ARIMAX.png
+│   └── grafik_residual_XGBoost_Test_Set.png
+│   └── perbandingan_harga_XGBoost_Test_Set.png
+│   └── perbandingan_harga_stacked_LSTM.png
+│   └── perbandingan_ketiga_model
+│   └── tabel_benar_salah.png
+│   └── training_history.png
 ├── models/               # model tersimpan
-├── reports/figures/
-├── requirements.txt
+│   └── xgb_tuned_beras_jatim.pkl
+├── hasil/               
+│   └── model_1_sarimax
+│       └── hasil_validasi_sarimax.csv
+│       └── model_sarimax.pkl
+│   └── model_2_xgboost
+│       └── hasil_prediksi_xgboost.csv
+│       └── hasil_validasi_xgboost.csv
+│       └── model_xgboost.pkl
+├── .gitignore
+├── Laporan_Proyek_ML_LMOP.md
 └── README.md
 ```
 
@@ -1008,9 +1045,12 @@ transformers==4.30.0  # untuk BERT, dll
 ```
 
 ### 10.3 Reproducibility Checklist
-- [ ] Random seed ditetapkan (misal 42) di semua library
-- [ ] Notebook dapat dijalankan ulang dari awal sampai akhir
-- [ ] Test set tidak dipakai saat training/tuning
+- [✅] Random seed ditetapkan (misal 42) di semua library
+- [✅] Notebook dapat dijalankan ulang dari awal sampai akhir
+- ### 10.3 Reproducibility Checklist
+- [✅] Random seed ditetapkan (misal 42) di semua library
+- [✅] Notebook dapat dijalankan ulang dari awal sampai akhir
+- [✅] Test set tidak dipakai saat training/tuning
 - [ ] Versi library tercatat
 
 ---
